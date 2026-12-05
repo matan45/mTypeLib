@@ -17,7 +17,7 @@ lib/
 └── net/         # HTTP client, TCP sockets, JSON API, network exceptions
 ```
 
-162 `.mt` modules in total.
+106 `.mt` modules in total (the engine bindings live in the engine).
 
 ---
 
@@ -29,14 +29,14 @@ Foundational types every mType program needs.
 
 | Folder | Contents |
 |---|---|
-| `primitives/` | `Int`, `Float`, `Bool`, `String`, `Box<T>` — value-class wrappers around the four primitives plus a generic single-slot container |
+| `primitives/` | `Int`, `Float`, `Bool`, `String`, `Box<T>` — value-class wrappers around the four primitives plus a generic single-slot container; `Int`/`Float`/`String`/`Bool` implement `Comparable` |
 | `interfaces/` | `Comparable`, `List`, `Map`, `MapEntry`, `Set`, `Queue`, `Deque` |
-| `collections/` | `ArrayList`, `LinkedList`, `HashMap`, `HashSet`, `Stack`, `ArrayQueue` |
-| `iterators/` | `ListIterator`, `StackIterator`, `QueueIterator`, `LinkedListIterator`, `HashSetIterator`, `HashMap{Entry,Key,Value}Iterator`, `FlatMappingIterator`, `StreamFlatMappingIterator` |
-| `functional/` | `Function`, `BiFunction`, `Consumer`, `Predicate`, `Comparator`, `BinaryOperator` |
-| `stream/` | `Stream<T>`, `StreamImpl`, `Streams`, `StreamToIteratorAdapter` |
+| `collections/` | `ArrayList`, `LinkedList`, `HashMap`, `HashSet`, `Stack`, `ArrayQueue`; abstract bases `AbstractCollection`, `AbstractList`, `AbstractSet`, `AbstractMap` |
+| `iterators/` | `ListIterator`, `StackIterator`, `QueueIterator`, `LinkedListIterator`, `HashSetIterator`, `HashMap{Entry,Key,Value}Iterator`, `ArrayIteratorHelper`, `StreamFlatMappingIterator` |
+| `functional/` | `Function`, `BiFunction`, `Consumer`, `BiConsumer`, `Predicate`, `Supplier`, `Comparator`, `Comparators`, `BinaryOperator`, `ToIntFunction`, `ToFloatFunction` |
+| `stream/` | `Stream<T>`, `StreamImpl`, `Streams`, `Collector<T, R>`, `Collectors` |
 | `reflect/` | `Class`, `Method`, `Field`, `Constructor`, `Parameter`, `Annotation`, `AccessibleObject`, `Modifier`, `Library` |
-| `exceptions/` | `Exception`, `RuntimeException`, `IllegalArgumentException`, `IndexOutOfBoundsException`, `NullPointerException`, `ClassNotFoundException` |
+| `exceptions/` | `Exception`, `RuntimeException`, `IllegalArgumentException`, `IllegalStateException`, `IndexOutOfBoundsException`, `NoSuchElementException`, `UnsupportedOperationException`, `NullPointerException`, `ClassCastException`, `ClassNotFoundException` |
 | `annotations/` | `Retention`, `Targets` (meta-annotations for user-defined annotations) |
 | `json/` | `Json` (serialize / deserialize) |
 | `utils/` | `SortUtils` |
