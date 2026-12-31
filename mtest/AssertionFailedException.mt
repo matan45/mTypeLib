@@ -5,6 +5,7 @@ import * from "../core/exceptions/Exception.mt";
 public class AssertionFailedException extends Exception {
     public constructor(string msg) : super(msg) { }
 
+    @Override
     public function toString(): string {
         return "AssertionFailedException: " + this.message;
     }

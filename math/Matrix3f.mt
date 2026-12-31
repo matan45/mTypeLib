@@ -138,6 +138,7 @@ public value class Matrix3f {
     }
 
     // Utility
+    @Override
     public function toString(): string {
         return "Matrix3f[\n" +
                "  " + parsePrimitive(this.m00) + ", " + parsePrimitive(this.m01) + ", " + parsePrimitive(this.m02) + "\n" +
